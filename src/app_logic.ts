@@ -1,8 +1,7 @@
 import fs from 'fs';
 import { yargsPlugin } from './plugins/yargs.plugin';
 
-const { b: base, l: limit, s: show } = yargsPlugin;
-
+const { base, limit, show } = yargsPlugin;
 let outputMessage = '';
 // const base = 5;
 const headerMessage = ` 
