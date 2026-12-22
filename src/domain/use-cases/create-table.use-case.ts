@@ -4,7 +4,7 @@ export interface CreateTableUseCase {
 
 export interface CreateTableOptions {
   base: number;
-  limit?: number;
+  limit: number;
 }
 
 

@@ -8,7 +8,7 @@ const runCommand = async (args: string[]) => {
 
 describe('Test args.plugin.ts', () => {
     test('Should return default values', async () => {
-        const yargsPlugin = await runCommand(['-b', '5']);
+        const yargsPlugin = await runCommand(['b', 'l', '10', '-s']);
         expect(yargsPlugin).toEqual(expect.objectContaining({
             b: 5,
             l: 10,
