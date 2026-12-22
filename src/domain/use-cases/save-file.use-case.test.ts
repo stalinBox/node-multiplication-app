@@ -1,6 +1,7 @@
-import { describe, expect, test, beforeEach, afterEach } from '@jest/globals';
+import { describe, expect, test, afterEach, jest } from '@jest/globals';
 import { SaveFile } from './save-file.use-case';
 import fs from 'fs';
+import { error } from 'console';
 
 describe('SaveFileUseCase', () => {
 
@@ -48,5 +49,25 @@ describe('SaveFileUseCase', () => {
 
     });
 
+    test('Should be return false if directory could not be created', () => {
+        const saveFile = new SaveFile();
+        const mkdirSpy = jest.spyOn(fs, 'mkdirSync').mockImplementation(
+            () => {
+                throw new Error('This is a custom error message from testing');
+            });
 
+        const result = saveFile.execute(customOptions);
+        expect(result).toBe(false);
+        mkdirSpy.mockRestore();
+    });
+
+    test('Should be return false if file could not be created', () => {
+        const saveFile = new SaveFile();
+        const writeFileSpy = jest.spyOn(fs, 'writeFileSync').mockImplementation(
+            () => { throw new Error('This is a custom writing error message '); }
+        )
+        const result = saveFile.execute({ fileContent: 'Hola' });
+        expect(result).toBe(false);
+        writeFileSpy.mockRestore();
+    });
 })
